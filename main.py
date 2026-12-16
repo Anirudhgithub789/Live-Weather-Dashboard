@@ -1,3 +1,4 @@
+import os
 import requests
 import pandas as pd
 import matplotlib.pyplot as plt
@@ -111,7 +112,12 @@ class WeatherDashboard:
         fig.show()
 
 def main():
-    API_KEY = "REMOVED-SECRET"
+    # Get a free key at https://home.openweathermap.org/api_keys and set it before running:
+    #   PowerShell: $env:OPENWEATHER_API_KEY = "your-key"    macOS/Linux: export OPENWEATHER_API_KEY=your-key
+    API_KEY = os.environ.get("OPENWEATHER_API_KEY")
+    if not API_KEY:
+        print("Set the OPENWEATHER_API_KEY environment variable first.")
+        return
     dashboard = WeatherDashboard(API_KEY)
 
     while True:
